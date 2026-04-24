@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti</title>
+    <style>
+        /* Reset básico */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #dcdcdc 0%, #f0f0f0 50%, #e6e6e6 100%);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+            position: relative;
+            color: #333;
+        }
+
+        /* --- ESTRELLAS (suaves y románticas) --- */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 250px 180px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 320px 50px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 500px 100px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 600px 200px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 700px 50px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 800px 300px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 900px 150px, #fff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 100px 400px, #fff, rgba(0,0,0,0));
+            background-size: 1000px 500px;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+            animation: twinkle 8s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; }
+            100% { opacity: 0.6; }
+        }
+
+        /* Contenedor principal - Ajustado para móvil */
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 20px 15px; /* Menos padding en móvil */
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 95%; /* Ajustado para móvil */
+            width: 100%;
+            text-align: center;
+            /* Eliminado max-height y overflow-y: auto para permitir texto completo */
+            overflow-y: auto;
+            position: relative;
+            z-index: 10;
+            margin: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 300px;
+        }
+
+        /* --- Estilo para móviles --- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+                margin: 10px;
+            }
+            .poem-content {
+                font-size: 1.1rem; /* Tamaño más grande para móvil */
+            }
+            button {
+                font-size: 0.9rem; /* Tamaño de botón más pequeño */
+                padding: 10px 20px;
+            }
+        }
+
+        /* Scrollbar elegante y sutil */
+        .container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        .container::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 3px;
+        }
+        .container::-webkit-scrollbar-thumb:hover {
+            background: #666;
+        }
+
+        .poem-content {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            white-space: pre-wrap;
+            font-style: italic;
+            color: #2c2c2c;
+            text-align: left;
+            padding: 0 10px;
+        }
+
+        .author {
+            font-weight: bold;
+            font-style: normal;
+            margin-top: 15px;
+            display: block;
+            font-size: 1rem;
+            color: #555;
+            text-align: right;
+            padding-right: 10px;
+        }
+
+        button {
+            background-color: #4a4a4a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.4s ease, transform 0.3s ease;
+            font-family: inherit;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            align-self: center;
+        }
+
+        button:hover {
+            background-color: #2c2c2c;
+            transform: translateY(-2px);
+        }
+
+        /* --- ANIMACIÓN LENTA Y BONITA (DESVANECIDO) --- */
+        .content-page {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+
+        .content-page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Página 1 -->
+        <div id="page1" class="content-page active">
+            <div class="poem-content">te hice esto con amor y esperanza, espero que lo leas, te amo.</div>
+            <button onclick="nextPage(2)">Siguiente, slilma</button>
+        </div>
+
+        <!-- Página 2 -->
+        <div id="page2" class="content-page">
+            <div class="poem-content">Me tienes en tus manos
+y me lees lo mismo que un libro.
+Sabes lo que yo ignoro
+y me dices las cosas que no me digo.
+Me aprendo en ti más que en mi mismo.
+Eres como un milagro de todas horas,
+como un dolor sin sitio.
+Si no fueras mujer fueras mi amigo.
+A veces quiero hablarte de mujeres
+que a un lado tuyo persigo.
+Eres como el perdón
+y yo soy como tu hijo.
+¡Qué buenos ojos tienes cuando estás conmigo!
+¡Qué distante te haces y qué ausente
+cuando a la soledad te sacrifico!
+Dulce como tu nombre, como un higo,
+me esperas en tu amor hasta que arribo.
+Tú eres como mi casa,
+eres como mi muerte, amor mío.</div>
+            <span class="author">- Jaime Sabines</span>
+            <button onclick="nextPage(3)">siguiente yu</button>
+        </div>
+
+        <!-- Página 3 -->
+        <div id="page3" class="content-page">
+            <div class="poem-content">Es una lástima que no estés conmigo
+cuando miro el reloj y son las cuatro
+y acabo la planilla y pienso diez minutos
+y estiro las piernas como todas las tardes
+y hago así con los hombros para aflojar la espalda
+y me doblo los dedos y les saco mentiras.
+
+Es una lástima que no estés conmigo
+cuando miro el reloj y son las cinco
+y soy una manija que calcula intereses
+o dos manos que saltan sobre cuarenta teclas
+o un oído que escucha como ladra el teléfono
+o un tipo que hace números y les saca verdades.
+
+Es una lástima que no estés conmigo
+cuando miro el reloj y son las seis.
+Podrías acercarte de sorpresa
+y decirme "¿Qué tal?" y quedaríamos
+yo con la mancha roja de tus labios
+tú con el tizne azul de mi carbónico.</div>
+            <span class="author">- Mario Benedetti</span>
+            <button onclick="nextPage(4)">Siguiente kupi awa</button>
+        </div>
+
+        <!-- Página 4 -->
+        <div id="page4" class="content-page">
+            <div class="poem-content">Es una lástima que no estés conmigo
+cuando miro el reloj y son las cuatro
+y acabo la planilla y pienso diez minutos
+y estiro las piernas como todas las tardes
+y hago así con los hombros para aflojar la espalda
+y me doblo los dedos y les saco mentiras.
+
+Es una lástima que no estés conmigo
+cuando miro el reloj y son las cinco
+y soy una manija que calcula intereses
+o dos manos que saltan sobre cuarenta teclas
+o un oído que escucha como ladra el teléfono
+o un tipo que hace números y les saca verdades.
+
+Es una lástima que no estés conmigo
+cuando miro el reloj y son las seis.
+Podrías acercarte de sorpresa
+y decirme "¿Qué tal?" y quedaríamos
+yo con la mancha roja de tus labios
+tú con el tizne azul de mi carbónico.</div>
+            <span class="author">- Mario Benedetti</span>
+            <button onclick="nextPage(5)">Siguiente karniki</button>
+        </div>
+
+        <!-- Página 5 -->
+        <div id="page5" class="content-page">
+            <div class="poem-content">Te espero con un rayo de esperanza,
+con las fuerzas de una hormiga.
+Soy todo vulnerabilidad,
+y te amo tanto
+que a veces siento que el pecho no me alcanza.</div>
+            <span class="author">- ...</span>
+            <button onclick="nextPage(6)">una, nada más</button>
+        </div>
+
+        <!-- Página 6 -->
+        <div id="page6" class="content-page">
+            <div class="poem-content">QUIERO que sepas
+una cosa.
+
+Tú sabes cómo es esto:
+si miro
+la luna de cristal, la rama roja
+del lento otoño en mi ventana,
+si toco
+junto al fuego
+la impalpable ceniza
+o el arrugado cuerpo de la leña,
+todo me lleva a ti,
+como si todo lo que existe,
+aromas, luz, metales,
+fueran pequeños barcos que navegan
+hacia las islas tuyas que me aguardan.
+
+Ahora bien,
+si poco a poco dejas de quererme
+dejaré de quererte poco a poco.
+
+Si de pronto
+me olvidas
+no me busques,
+que ya te habré olvidado.
+
+Si consideras largo y loco
+el viento de banderas
+que pasa por mi vida
+y te decides
+a dejarme a la orilla
+del corazón en que tengo raíces,
+piensa
+que en ese día,
+a esa hora
+levantaré los brazos
+y saldrán mis raíces
+a buscar otra tierra.
+
+Pero
+si cada día,
+cada hora
+sientes que a mí estás destinada
+con dulzura implacable.
+Si cada día sube
+una flor a tus labios a buscarme,
+ay amor mío, ay mía,
+en mí todo ese fuego se repite,
+en mí nada se apaga ni se olvida,
+mi amor se nutre de tu amor, amada,
+y mientras vivas estará en tus brazos
+sin salir de los míos.</div>
+            <span class="author">- Pablo Neruda</span>
+            <button onclick="nextPage(7)">Gracias por leer</button>
+        </div>
+
+        <!-- Página Final -->
+        <div id="page7" class="content-page">
+            <div class="poem-content" style="font-weight: bold; font-size: 1.4rem; text-align: center;">te amo, con mis huesos, gracias por tu tiempo...</div>
+        </div>
+    </div>
+
+    <script>
+        function nextPage(pageNumber) {
+            const currentActive = document.querySelector('.content-page.active');
+            const targetPage = document.getElementById('page' + pageNumber);
+
+            if (currentActive && targetPage) {
+                // 1. Ocultar la página actual (se desvanece lentamente)
+                currentActive.classList.remove('active');
+                
+                // 2. Esperar un poco para que la animación de salida empiece
+                setTimeout(() => {
+                    targetPage.classList.add('active');
+                    // Resetear scroll al inicio suavemente
+                    document.querySelector('.container').scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }, 100); // Pequeño solapamiento para fluidez
+            }
+        }
+    </script>
+</body>
+</html>
